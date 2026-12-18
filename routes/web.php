@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CategoriaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EmpleatController;
 use App\Http\Controllers\ProducteController;
@@ -25,3 +26,5 @@ Route::get('/empleats/departament/{departament}', [EmpleatController::class, 'pe
 
 Route::get('/productes/plataforma/{plataforma}', [ProducteController::class, 'perPlataforma'])
     ->name('productes.plataforma');
+
+Route::get('/categories', [CategoriaController::class, 'index'])->name('categories.index');
