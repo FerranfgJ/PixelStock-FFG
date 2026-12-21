@@ -5,13 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EmpleatController;
 use App\Http\Controllers\ProducteController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
-
-Route::get('/porno', function () {
-    return 'Hola, PixelStock!';
-});
+Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 Auth::routes();
 
@@ -28,3 +22,5 @@ Route::get('/productes/plataforma/{plataforma}', [ProducteController::class, 'pe
     ->name('productes.plataforma');
 
 Route::get('/categories', [CategoriaController::class, 'index'])->name('categories.index');
+
+Route::get('/productes/categoria/{categoria:nom}', [ProducteController::class, 'perCategoria'])->name('productes.categoria');

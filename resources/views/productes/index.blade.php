@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3">Productes</h1>
+        <h1 class="h3">Productes @isset($plataforma) de {{ $plataforma->value }} @endisset @isset($categoria) de {{ $categoria->nom }} @endisset</h1>
 
     </div>
 
@@ -22,8 +22,8 @@
             <tr>
                 <td>{{ $producte->sku }}</td>
                 <td>{{ $producte->nom }}</td>
-                <td>{{ $producte->plataforma->value}}</td>
-                <td>{{ $producte->categoria?->nom ?? '-' }}</td>
+                <td><a href="{{ route('productes.plataforma', $producte->plataforma) }}">{{ $producte->plataforma->value}}</a></td>
+                <td><a href="{{ route('productes.categoria', $producte->categoria) }}"> {{ $producte->categoria?->nom ?? '-' }}</a></td>
                 <td class="text-end">{{ number_format($producte->preu_venda, 2, ',', '.') }} €</td>
             </tr>
         @empty
